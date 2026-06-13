@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bootcamp Fullstack JS - React + Node + Express</title>
+  <style>
+    :root{
+      --bg:#0a1020;
+      --bg2:#111934;
+      --panel:#131c38;
+      --panel2:#1a2547;
+      --text:#edf3ff;
+      --muted:#b8c6ea;
+      --cyan:#61dafb;
+      --green:#38d39f;
+      --yellow:#ffd166;
+      --red:#ff6b6b;
+      --border:rgba(255,255,255,.08);
+      --shadow:0 18px 44px rgba(0,0,0,.34);
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;padding:0;
+      background:linear-gradient(135deg,var(--bg),var(--bg2) 45%,#0c142c);
+      color:var(--text);
+      font-family:Inter,Arial,Helvetica,sans-serif;
+      overflow:hidden;
+    }
+    .slide{
+      display:none;
+      width:100vw;height:100vh;
+      padding:40px 52px 96px;
+      overflow-y:auto;
+      animation:fade .3s ease;
+    }
+    .slide.active{display:block}
+    .container{max-width:1180px;margin:0 auto}
+    .eyebrow{
+      display:inline-block;
+      font-size:13px;
+      letter-spacing:.09em;
+      text-transform:uppercase;
+      color:var(--cyan);
+      background:rgba(97,218,251,.08);
+      border:1px solid rgba(97,218,251,.18);
+      border-radius:999px;
+      padding:8px 12px;
+      margin-bottom:14px;
+      font-weight:700;
+    }
+    h1{font-size:42px;line-height:1.08;margin:0 0 14px}
+    h2{font-size:28px;margin:24px 0 10px;color:#dce8ff}
+    h3{font-size:20px;margin:18px 0 8px;color:#dce8ff}
+    p,li{font-size:20px;line-height:1.65}
+    .lead{font-size:24px;max-width:1000px}
+    .muted{color:var(--muted)}
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:20px 22px;
+      box-shadow:var(--shadow);
+      margin:14px 0;
+    }
+    .soft{background:rgba(255,255,255,.04)}
+    .grid{display:grid;gap:18px}
+    .two{grid-template-columns:1fr 1fr}
+    .three{grid-template-columns:repeat(3,1fr)}
+    .split{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+    .code{
+      background:#07101f;
+      border:1px solid rgba(97,218,251,.18);
+      color:#dbeafe;
+      border-radius:18px;
+      padding:18px 20px;
+      font-family:Consolas,Monaco,monospace;
+      font-size:16.5px;
+      line-height:1.6;
+      white-space:pre-wrap;
+      overflow-x:auto;
+      box-shadow:var(--shadow);
+      margin:12px 0;
+    }
+    .cmd{color:#9be7ff}
+    .good{color:var(--green)}
+    .warn{color:var(--yellow)}
+    .bad{color:var(--red)}
+    ul.check{list-style:none;padding-left:0}
+    ul.check li{position:relative;padding-left:30px}
+    ul.check li:before{
+      content:"✓";
+      position:absolute;left:0;top:0;
+      color:var(--green);font-weight:800
+    }
+    .flow{display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none}
+    .flow li{
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:10px 14px;
+      font-size:18px
+    }
+    .big-number{
+      font-size:52px;font-weight:900;color:var(--cyan);line-height:1;
+      margin-bottom:8px
+    }
+    .timeline .step{
+      display:grid;grid-template-columns:70px 1fr;gap:16px;
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:16px;
+      margin-bottom:12px;
+    }
+    .num{
+      width:54px;height:54px;border-radius:50%;
+      background:rgba(97,218,251,.14);
+      border:1px solid rgba(97,218,251,.22);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--cyan);font-weight:900;font-size:24px
+    }
+    table{width:100%;border-collapse:collapse;font-size:18px}
+    th,td{border:1px solid var(--border);padding:14px;text-align:left;vertical-align:top}
+    th{background:rgba(97,218,251,.08)}
+    .nav{
+      position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+      display:flex;align-items:center;gap:12px;
+      background:rgba(8,14,28,.82);backdrop-filter:blur(10px);
+      border:1px solid var(--border);border-radius:999px;
+      padding:10px 14px;z-index:50
+    }
+    button{
+      border:none;border-radius:12px;background:var(--cyan);color:#082032;
+      font-weight:800;font-size:16px;padding:10px 16px;cursor:pointer
+    }
+    .progress{
+      position:fixed;top:0;left:0;height:5px;width:0%;
+      background:linear-gradient(90deg,var(--cyan),var(--green));z-index:60
+    }
+    .pill{
+      display:inline-block;padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,.07);border:1px solid var(--border);
+      margin:4px 8px 0 0;font-size:14px
+    }
+    .center{display:flex;align-items:center;min-height:75vh}
+    .footer-note{font-size:15px;color:#9fb0dd;margin-top:14px}
+    .kbd{
+      display:inline-block;padding:2px 8px;border-radius:8px;
+      background:rgba(255,255,255,.08);border:1px solid var(--border);font-size:15px
+    }
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    @media (max-width: 900px){
+      .slide{padding:28px 18px 100px}
+      .two,.three,.split{grid-template-columns:1fr}
+      h1{font-size:34px}
+      p,li{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <section class="slide active">
+    <div class="container center">
+      <div>
+        <div class="eyebrow">Bootcamp Fullstack JavaScript</div>
+        <h1>React + Node.js + Express<br>cours fullstack réel</h1>
+        <p class="lead">
+          Support prêt à projeter pour une séance de bootcamp orientée projet réel.
+          On ne fait pas juste du backend théorique : on relie directement le frontend React au backend Node/Express.
+        </p>
+        <div>
+          <span class="pill">Cours par slides</span>
+          <span class="pill">Projet guidé</span>
+          <span class="pill">API réelle</span>
+          <span class="pill">Exercices + corrections</span>
+        </div>
+        <p class="footer-note">Navigation : <span class="kbd">←</span> <span class="kbd">→</span> ou les boutons.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Vision pédagogique</div>
+      <h1>Pourquoi introduire React avec Node dès maintenant ?</h1>
+      <div class="grid two">
+        <div class="card">
+          <h2>Si on fait Node seul</h2>
+          <ul>
+            <li>les étudiants voient juste du backend</li>
+            <li>ça peut sembler abstrait</li>
+            <li>ils ne voient pas l’utilité concrète tout de suite</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Si on fait React + Node</h2>
+          <ul class="check">
+            <li>ils voient une vraie application</li>
+            <li>ils comprennent le rôle de l’API</li>
+            <li>ils voient la communication frontend/backend</li>
+            <li>ça ressemble à un vrai projet d’école ou d’entreprise</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <p><strong>Idée à marteler :</strong> React affiche les données, Node les fournit, Express organise les routes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Objectifs</div>
+      <h1>À la fin de la séance, les étudiants doivent savoir faire quoi ?</h1>
+      <div class="grid two">
+        <div class="card">
+          <ul class="check">
+            <li>Créer une API Express simple</li>
+            <li>Créer une route GET qui renvoie des utilisateurs</li>
+            <li>Créer une route POST qui ajoute un utilisateur</li>
+            <li>Tester l’API avec navigateur ou Thunder Client</li>
+          </ul>
+        </div>
+        <div class="card">
+          <ul class="check">
+            <li>Récupérer les données dans React avec <strong>fetch</strong></li>
+            <li>Afficher la liste dans le frontend</li>
+            <li>Ajouter un utilisateur depuis React</li>
+            <li>Comprendre le rôle de <strong>useEffect</strong> et <strong>useState</strong> dans ce contexte</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Architecture</div>
+      <h1>Le schéma mental fullstack à donner aux étudiants</h1>
+      <div class="card">
+        <ul class="flow">
+          <li>React = interface</li>
+          <li>fetch = communication</li>
+          <li>Node/Express = API</li>
+          <li>JSON = format des données</li>
+        </ul>
+      </div>
+      <div class="code">Utilisateur clique sur "Ajouter"
+↓
+React envoie une requête POST
+↓
+Node/Express reçoit les données
+↓
+Le serveur ajoute l'utilisateur
+↓
+Le serveur renvoie le nouveau tableau JSON
+↓
+React met l’écran à jour</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Préparation</div>
+      <h1>Quoi installer et quoi préparer avant la séance ?</h1>
+      <div class="grid three">
+        <div class="card">
+          <div class="big-number">01</div>
+          <h3>Node.js LTS</h3>
+          <p>Vérifier avec :</p>
+          <div class="code"><span class="cmd">node -v
+npm -v</span></div>
+        </div>
+        <div class="card">
+          <div class="big-number">02</div>
+          <h3>VS Code</h3>
+          <p>Avec terminal intégré et dossiers frontend/backend séparés.</p>
+        </div>
+        <div class="card">
+          <div class="big-number">03</div>
+          <h3>Thunder Client</h3>
+          <p>Pour tester les requêtes API sans quitter VS Code.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Extensions utiles</h2>
+        <ul class="flow">
+          <li>Prettier</li>
+          <li>ESLint</li>
+          <li>Thunder Client</li>
+          <li>Error Lens</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Structure projet</div>
+      <h1>Organisation du mini projet fullstack</h1>
+      <div class="code">fullstack-users/
+├── backend/
+│   ├── package.json
+│   └── server.js
+└── frontend/
+    ├── package.json
+    └── src/
+        └── App.jsx</div>
+      <div class="card">
+        <p><strong>backend</strong> = Express + API</p>
+        <p><strong>frontend</strong> = React</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Backend setup</div>
+      <h1>Créer le backend Express étape par étape</h1>
+      <div class="timeline">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3>Créer le dossier backend</h3>
+            <div class="code"><span class="cmd">mkdir backend
+cd backend</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3>Initialiser Node</h3>
+            <div class="code"><span class="cmd">npm init -y</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h3>Installer Express</h3>
+            <div class="code"><span class="cmd">npm install express</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Backend</div>
+      <h1>Code backend minimal pour démarrer</h1>
+      <div class="code">const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+let users = [
+  { name: "Ali" },
+  { name: "Sara" }
+];
+
+app.get("/users", (req, res) =&gt; {
+  res.json(users);
+});
+
+app.post("/users", (req, res) =&gt; {
+  users.push(req.body);
+  res.json(users);
+});
+
+app.listen(3000, () =&gt; {
+  console.log("Backend lancé sur http://localhost:3000");
+});</div>
+
+      <div class="grid two">
+        <div class="card">
+          <h2>Route GET /users</h2>
+          <p>Elle renvoie tous les utilisateurs.</p>
+          <p>Le frontend React pourra récupérer cette liste avec <strong>fetch()</strong>.</p>
+        </div>
+        <div class="card">
+          <h2>Route POST /users</h2>
+          <p>Elle reçoit un utilisateur dans <strong>req.body</strong>, l’ajoute dans le tableau, puis renvoie la nouvelle liste.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">req.body</div>
+      <h1>Rappeler doucement le rôle de express.json() et req.body</h1>
+      <div class="grid two">
+        <div class="card">
+          <h2>express.json()</h2>
+          <p>Ce middleware permet à Express de lire les données JSON envoyées par le client.</p>
+        </div>
+        <div class="card">
+          <h2>req.body</h2>
+          <p>C’est là que se trouvent les données envoyées par React ou Thunder Client.</p>
+        </div>
+      </div>
+      <div class="code">{
+  "name": "Yasmine"
+}</div>
+      <p class="muted">Ce JSON devient disponible dans <strong>req.body</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Tester l’API</div>
+      <h1>Tester le backend avant de passer à React</h1>
+      <div class="grid two">
+        <div class="card">
+          <h2>GET</h2>
+          <p>Dans le navigateur :</p>
+          <div class="code"><span class="cmd">http://localhost:3000/users</span></div>
+        </div>
+        <div class="card">
+          <h2>POST</h2>
+          <p>Dans Thunder Client :</p>
+          <ul>
+            <li>Méthode : POST</li>
+            <li>URL : <strong>/users</strong></li>
+            <li>Body JSON : <strong>{ "name": "Ines" }</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <p><strong>Conseil formateur :</strong> toujours valider le backend avant de brancher React.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Frontend setup</div>
+      <h1>Créer le frontend React</h1>
+      <div class="timeline">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3>Créer le projet React</h3>
+            <div class="code"><span class="cmd">npm create vite@latest frontend
+cd frontend
+npm install</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3>Lancer le frontend</h3>
+            <div class="code"><span class="cmd">npm run dev</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <p>Tu auras alors le frontend sur un port différent, souvent <strong>5173</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">React</div>
+      <h1>Premier code React pour afficher les utilisateurs</h1>
+      <div class="code">import { useEffect, useState } from "react";
+
+function App() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() =&gt; {
+    fetch("http://localhost:3000/users")
+      .then((res) =&gt; res.json())
+      .then((data) =&gt; setUsers(data));
+  }, []);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Liste des utilisateurs&lt;/h2&gt;
+
+      {users.map((user, index) =&gt; (
+        &lt;p key={index}&gt;{user.name}&lt;/p&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+export default App;</div>
+
+      <div class="grid two">
+        <div class="card">
+          <h2>useState([])</h2>
+          <p>On stocke la liste des utilisateurs dans le state.</p>
+        </div>
+        <div class="card">
+          <h2>useEffect(..., [])</h2>
+          <p>Le fetch s’exécute au chargement du composant pour récupérer les données du backend.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Fetch</div>
+      <h1>Expliquer fetch simplement aux étudiants</h1>
+      <div class="card">
+        <p><strong>fetch()</strong> permet à React d’envoyer une requête HTTP à un serveur.</p>
+      </div>
+      <div class="code">fetch("http://localhost:3000/users")
+  .then((res) =&gt; res.json())
+  .then((data) =&gt; setUsers(data));</div>
+      <table>
+        <tr>
+          <th>Partie</th>
+          <th>Rôle</th>
+        </tr>
+        <tr>
+          <td>fetch("...")</td>
+          <td>envoie une requête au backend</td>
+        </tr>
+        <tr>
+          <td>res.json()</td>
+          <td>convertit la réponse en objet JavaScript</td>
+        </tr>
+        <tr>
+          <td>setUsers(data)</td>
+          <td>met à jour l’affichage React</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Ajouter via React</div>
+      <h1>Envoyer un POST depuis React</h1>
+      <div class="code">import { useEffect, useState } from "react";
+
+function App() {
+  const [users, setUsers] = useState([]);
+  const [name, setName] = useState("");
+
+  useEffect(() =&gt; {
+    fetch("http://localhost:3000/users")
+      .then((res) =&gt; res.json())
+      .then((data) =&gt; setUsers(data));
+  }, []);
+
+  function addUser() {
+    fetch("http://localhost:3000/users", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ name })
+    })
+      .then((res) =&gt; res.json())
+      .then((data) =&gt; {
+        setUsers(data);
+        setName("");
+      });
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Users&lt;/h2&gt;
+
+      &lt;input
+        value={name}
+        onChange={(e) =&gt; setName(e.target.value)}
+        placeholder="Nom"
+      /&gt;
+
+      &lt;button onClick={addUser}&gt;Ajouter&lt;/button&gt;
+
+      {users.map((user, index) =&gt; (
+        &lt;p key={index}&gt;{user.name}&lt;/p&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+export default App;</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Explication détaillée</div>
+      <h1>Comment expliquer ce code React pas à pas ?</h1>
+      <div class="timeline">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3>Le state users</h3>
+            <p>Il contient la liste affichée à l’écran.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3>Le state name</h3>
+            <p>Il contient le texte saisi dans l’input.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h3>useEffect</h3>
+            <p>Il récupère les utilisateurs au chargement de la page.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <h3>addUser()</h3>
+            <p>Cette fonction envoie le nom vers le backend avec un POST.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">5</div>
+          <div>
+            <h3>setUsers(data)</h3>
+            <p>React reçoit la nouvelle liste et réaffiche automatiquement l’écran.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Problème classique</div>
+      <h1>CORS : pourquoi React peut bloquer l’accès au backend ?</h1>
+      <div class="card">
+        <p>Le frontend et le backend tournent sur deux ports différents :</p>
+        <ul class="flow">
+          <li>React : 5173</li>
+          <li>Express : 3000</li>
+        </ul>
+        <p>Le navigateur peut bloquer la requête pour des raisons de sécurité : c’est le problème de <strong>CORS</strong>.</p>
+      </div>
+      <div class="card">
+        <h2>Solution simple</h2>
+        <div class="code"><span class="cmd">npm install cors</span></div>
+        <div class="code">const cors = require("cors");
+app.use(cors());</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Backend final</div>
+      <h1>Version backend complète pour le mini projet</h1>
+      <div class="code">const express = require("express");
+const cors = require("cors");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+let users = [
+  { name: "Ali" },
+  { name: "Sara" }
+];
+
+app.get("/users", (req, res) =&gt; {
+  res.json(users);
+});
+
+app.post("/users", (req, res) =&gt; {
+  users.push(req.body);
+  res.json(users);
+});
+
+app.listen(3000, () =&gt; {
+  console.log("Backend lancé sur http://localhost:3000");
+});</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Frontend final</div>
+      <h1>Version frontend complète pour le mini projet</h1>
+      <div class="code">import { useEffect, useState } from "react";
+
+function App() {
+  const [users, setUsers] = useState([]);
+  const [name, setName] = useState("");
+
+  useEffect(() =&gt; {
+    fetch("http://localhost:3000/users")
+      .then((res) =&gt; res.json())
+      .then((data) =&gt; setUsers(data));
+  }, []);
+
+  function addUser() {
+    if (name.trim() === "") return;
+
+    fetch("http://localhost:3000/users", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ name })
+    })
+      .then((res) =&gt; res.json())
+      .then((data) =&gt; {
+        setUsers(data);
+        setName("");
+      });
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Mini projet fullstack&lt;/h1&gt;
+
+      &lt;input
+        value={name}
+        onChange={(e) =&gt; setName(e.target.value)}
+        placeholder="Entrer un nom"
+      /&gt;
+
+      &lt;button onClick={addUser}&gt;Ajouter&lt;/button&gt;
+
+      {users.map((user, index) =&gt; (
+        &lt;p key={index}&gt;{user.name}&lt;/p&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+export default App;</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Projet guidé</div>
+      <h1>Déroulé étape par étape comme en école</h1>
+      <div class="timeline">
+        <div class="step"><div class="num">1</div><div><h3>Créer le backend</h3><p>Installer Express, créer le serveur, faire GET /users.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h3>Tester l’API</h3><p>Valider que la route fonctionne avant de toucher React.</p></div></div>
+        <div class="step"><div class="num">3</div><div><h3>Créer le frontend React</h3><p>Afficher les utilisateurs avec fetch + useEffect.</p></div></div>
+        <div class="step"><div class="num">4</div><div><h3>Ajouter un formulaire</h3><p>Input + bouton + state name.</p></div></div>
+        <div class="step"><div class="num">5</div><div><h3>Envoyer un POST</h3><p>Ajouter un utilisateur depuis React.</p></div></div>
+        <div class="step"><div class="num">6</div><div><h3>Montrer le flux complet</h3><p>L’utilisateur saisit → React envoie → Node traite → React réaffiche.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Exercice 1</div>
+      <h1>Étudiants : afficher des produits</h1>
+      <div class="card">
+        <p><strong>Consigne :</strong> remplace la liste des utilisateurs par une liste de produits.</p>
+        <ul class="check">
+          <li>Backend : créer <strong>GET /products</strong></li>
+          <li>React : récupérer <strong>/products</strong></li>
+          <li>Afficher le nom de chaque produit</li>
+        </ul>
+      </div>
+      <div class="card soft">
+        <p><strong>But :</strong> vérifier qu’ils savent refaire le même principe avec d’autres données.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Correction 1</div>
+      <h1>Correction : afficher des produits</h1>
+      <div class="grid two">
+        <div class="card">
+          <h2>Backend</h2>
+          <div class="code">let products = [
+  { name: "Phone" },
+  { name: "PC" }
+];
+
+app.get("/products", (req, res) =&gt; {
+  res.json(products);
+});</div>
+        </div>
+        <div class="card">
+          <h2>React</h2>
+          <div class="code">const [products, setProducts] = useState([]);
+
+useEffect(() =&gt; {
+  fetch("http://localhost:3000/products")
+    .then((res) =&gt; res.json())
+    .then((data) =&gt; setProducts(data));
+}, []);
+
+{products.map((product, index) =&gt; (
+  &lt;p key={index}&gt;{product.name}&lt;/p&gt;
+))}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Exercice 2</div>
+      <h1>Étudiants : ajouter un produit depuis React</h1>
+      <div class="card">
+        <p><strong>Consigne :</strong></p>
+        <ul class="check">
+          <li>Créer <strong>POST /products</strong> dans le backend</li>
+          <li>Créer un input dans React</li>
+          <li>Envoyer le produit avec <strong>fetch</strong></li>
+          <li>Réafficher la liste</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Correction 2</div>
+      <h1>Correction : ajouter un produit</h1>
+      <div class="grid two">
+        <div class="card">
+          <h2>Backend</h2>
+          <div class="code">let products = [
+  { name: "Phone" },
+  { name: "PC" }
+];
+
+app.get("/products", (req, res) =&gt; {
+  res.json(products);
+});
+
+app.post("/products", (req, res) =&gt; {
+  products.push(req.body);
+  res.json(products);
+});</div>
+        </div>
+        <div class="card">
+          <h2>React</h2>
+          <div class="code">const [products, setProducts] = useState([]);
+const [productName, setProductName] = useState("");
+
+function addProduct() {
+  fetch("http://localhost:3000/products", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ name: productName })
+  })
+    .then((res) =&gt; res.json())
+    .then((data) =&gt; {
+      setProducts(data);
+      setProductName("");
+    });
+}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Exercice 3</div>
+      <h1>Étudiants : challenge bonus avec suppression</h1>
+      <div class="card">
+        <p><strong>Consigne :</strong> ajouter la suppression côté backend et côté React.</p>
+        <ul class="check">
+          <li>Backend : <strong>DELETE /users/:id</strong></li>
+          <li>React : bouton Supprimer</li>
+          <li>Après suppression, réafficher la liste</li>
+        </ul>
+      </div>
+      <div class="card soft">
+        <p><strong>But :</strong> introduire doucement le CRUD sans encore parler de base de données.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Correction 3</div>
+      <h1>Correction : suppression avec DELETE</h1>
+      <div class="grid two">
+        <div class="card">
+          <h2>Backend</h2>
+          <div class="code">app.delete("/users/:id", (req, res) =&gt; {
+  const id = req.params.id;
+
+  users = users.filter((_, index) =&gt; index != id);
+
+  res.json(users);
+});</div>
+        </div>
+        <div class="card">
+          <h2>React</h2>
+          <div class="code">function deleteUser(index) {
+  fetch("http://localhost:3000/users/" + index, {
+    method: "DELETE"
+  })
+    .then((res) =&gt; res.json())
+    .then((data) =&gt; setUsers(data));
+}
+
+{users.map((user, index) =&gt; (
+  &lt;div key={index}&gt;
+    &lt;p&gt;{user.name}&lt;/p&gt;
+    &lt;button onClick={() =&gt; deleteUser(index)}&gt;Supprimer&lt;/button&gt;
+  &lt;/div&gt;
+))}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Erreurs fréquentes</div>
+      <h1>Les problèmes que les étudiants vont sûrement rencontrer</h1>
+      <div class="grid two">
+        <div class="card">
+          <ul>
+            <li><span class="bad">Cannot GET /users</span><br><span class="muted">→ la route n’existe pas ou le serveur n’est pas lancé</span></li>
+            <li><span class="bad">req.body undefined</span><br><span class="muted">→ express.json() oublié</span></li>
+            <li><span class="bad">Failed to fetch</span><br><span class="muted">→ backend arrêté ou URL incorrecte</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <ul>
+            <li><span class="bad">CORS error</span><br><span class="muted">→ il faut installer et utiliser cors</span></li>
+            <li><span class="bad">Rien ne s’affiche dans React</span><br><span class="muted">→ vérifier fetch, useEffect, setState</span></li>
+            <li><span class="bad">Le state ne se vide pas</span><br><span class="muted">→ penser à setName("")</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container">
+      <div class="eyebrow">Méthode d’enseignement</div>
+      <h1>Comment tenir la séance comme un vrai bootcamp</h1>
+      <div class="timeline">
+        <div class="step"><div class="num">1</div><div><h3>Tu codes en live</h3><p>Les étudiants copient et testent en direct.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h3>Tu expliques après chaque bloc</h3><p>Pas trop de théorie d’un coup.</p></div></div>
+        <div class="step"><div class="num">3</div><div><h3>Tu fais tester tout de suite</h3><p>Backend d’abord, puis frontend.</p></div></div>
+        <div class="step"><div class="num">4</div><div><h3>Tu donnes un mini challenge</h3><p>Ils reproduisent le même modèle avec d’autres données.</p></div></div>
+        <div class="step"><div class="num">5</div><div><h3>Tu corriges en live</h3><p>En expliquant la logique, pas juste le code.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="container center">
+      <div>
+        <div class="eyebrow">Résumé final</div>
+        <h1>Le message à faire passer aux étudiants</h1>
+        <div class="card">
+          <ul class="check">
+            <li>React seul n’est qu’une interface</li>
+            <li>Node/Express seul n’est qu’un backend</li>
+            <li>Les deux ensemble font une vraie application</li>
+            <li>GET sert à lire</li>
+            <li>POST sert à envoyer</li>
+            <li>fetch permet à React de parler au backend</li>
+            <li>Le JSON est le langage de communication entre frontend et backend</li>
+          </ul>
+        </div>
+        <p class="lead">Avec ça, tu poses une vraie base pour introduire MongoDB dans les prochaines séances.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="nav">
+    <button onclick="prevSlide()">⬅ Précédent</button>
+    <span id="pageInfo">1 / 22</span>
+    <button onclick="nextSlide()">Suivant ➡</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const pageInfo = document.getElementById('pageInfo');
+    const progress = document.getElementById('progress');
+    let current = 0;
+
+    function updateSlides(){
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === current);
+      });
+      pageInfo.textContent = `${current + 1} / ${slides.length}`;
+      progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+      window.scrollTo(0, 0);
+    }
+
+    function nextSlide(){
+      current = (current + 1) % slides.length;
+      updateSlides();
+    }
+
+    function prevSlide(){
+      current = (current - 1 + slides.length) % slides.length;
+      updateSlides();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+    });
+
+    updateSlides();
+  </script>
+</body>
+</html>
